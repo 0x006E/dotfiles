@@ -1,11 +1,11 @@
 diff --git a/composeApp/src/desktopMain/kotlin/com/nuvio/app/core/build/AppFeaturePolicy.desktop.kt b/composeApp/src/desktopMain/kotlin/com/nuvio/app/core/build/AppFeaturePolicy.desktop.kt
-index 9928f2e..8655a75 100644
+index 86d8841..16351f0 100644
 --- a/composeApp/src/desktopMain/kotlin/com/nuvio/app/core/build/AppFeaturePolicy.desktop.kt
 +++ b/composeApp/src/desktopMain/kotlin/com/nuvio/app/core/build/AppFeaturePolicy.desktop.kt
-@@ -18,7 +18,7 @@ actual object AppFeaturePolicy {
-     actual val trailerPlaybackMode: TrailerPlaybackMode =
-         if (isWindowsDesktop) TrailerPlaybackMode.EXTERNAL else TrailerPlaybackMode.IN_APP
-     actual val heroTrailerPlaybackSupported: Boolean = !isWindowsDesktop
+@@ -19,7 +19,7 @@ actual object AppFeaturePolicy {
+     actual val trailerPlaybackMode: TrailerPlaybackMode = TrailerPlaybackMode.IN_APP
+     actual val youTubeTrailerPlaybackEnabled: Boolean = true
+     actual val heroTrailerPlaybackSupported: Boolean = true
 -    actual val inAppUpdaterEnabled: Boolean = true
 +    actual val inAppUpdaterEnabled: Boolean = false
      actual val imdbRatingLogoEnabled: Boolean = true
