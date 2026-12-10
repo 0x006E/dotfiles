@@ -3,8 +3,12 @@ name: auto-merge-updates
 # Auto-merge bot PRs (flake.lock / package updates) once required checks
 # (incl. the Cachix toplevel build) go green. Human PRs are unaffected.
 # Requires "Allow auto-merge" + branch protection on main (repo settings).
+# pull_request, not pull_request_target: GitHub's default Actions policy
+# blocks pull_request_target on public repos (enforced Dec 2026). Safe here
+# because no PR code is checked out or run, fork PRs get no secrets and a
+# read-only token, and the job is gated to bot/owner branches.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
 jobs:
