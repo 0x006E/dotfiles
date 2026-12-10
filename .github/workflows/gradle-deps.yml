@@ -258,6 +258,11 @@ jobs:
           steps.guard.outputs.stop != 'true'
         env:
           PKGS_INPUT: ${{ inputs.packages }}
+          # Same dummy the nuvio derivation sets: AGP configures fine without a
+          # real Android SDK as long as no Android task runs, but the update
+          # script does not inherit the derivation's env.
+          ANDROID_SDK_HOME: ${{ github.workspace }}
+          ANDROID_HOME: ${{ github.workspace }}
         run: |
           if [ -n "$PKGS_INPUT" ]; then
             if ! [[ "$PKGS_INPUT" =~ ^[A-Za-z0-9_.\ -]+$ ]]; then
