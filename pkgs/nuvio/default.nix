@@ -75,6 +75,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     echo "kotlin.native.ignoreDisabledTargets=true" >> local.properties
+    # AGP wants an SDK location even though only desktop tasks run. The
+    # build itself gets ANDROID_SDK_HOME from `env`, but the Gradle lock
+    # update script runs under `nix-shell --pure`, which drops it, so point
+    # local.properties at a dummy dir as well.
+    mkdir -p .android-sdk
+    echo "sdk.dir=$PWD/.android-sdk" >> local.properties
     # Upstream's public backend identifiers: the anon key is public by design
     # and ships in every official release (values below recovered byte-exact
     # from the official 3bc13a5279f2f37d9cb918e9a6b5ba0ff4e2ba44 AppImage; same set as the nixpkgs
