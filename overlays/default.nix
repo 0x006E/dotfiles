@@ -24,5 +24,13 @@
     udiskie = prev.udiskie.overridePythonAttrs (_old: {
       doCheck = false;
     });
+
+    # gtksourceview4 4.8.4's checkPhase runs test-search-context, which
+    # needs an X display; in the sandbox it aborts (SIGABRT, "cannot open
+    # display :99") and takes the whole toplevel build down. Upstream
+    # nixpkgs bug; re-enable once the test is made headless.
+    gtksourceview4 = prev.gtksourceview4.overrideAttrs (_old: {
+      doCheck = false;
+    });
   })
 ]
