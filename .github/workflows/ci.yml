@@ -66,8 +66,11 @@ jobs:
       - uses: nix-community/cache-nix-action@v7
         with:
           primary-key: nix-check-${{ runner.os }}-${{ hashFiles('flake.lock') }}
-          # No exact hit (new flake.lock): start from the latest older one.
-          restore-prefixes-first-match: nix-check-${{ runner.os }}-
+          # No prefix fallback on purpose: a new flake.lock often means a new
+          # Determinate Nix, whose store DB schema differs. Restoring an older
+          # /nix into it makes cache-nix-action's DB merge fail ("table
+          # ValidPaths has 9 columns but 10 values were supplied"). A miss
+          # starts cold; Cachix pulls back the expensive paths.
           # Keep only the newest cache of this kind.
           purge: true
           purge-prefixes: nix-check-${{ runner.os }}-
@@ -128,7 +131,9 @@ jobs:
       uses: nix-community/cache-nix-action/restore@v7
       with:
         primary-key: nix-toplevel-${{ runner.os }}-${{ hashFiles('flake.lock') }}
-        restore-prefixes-first-match: nix-toplevel-${{ runner.os }}-
+        # No prefix fallback: an older store DB may have a different schema
+        # than the Nix version pinned by the current flake.lock (see the
+        # check job above). Cold + Cachix is safer than a broken DB merge.
     - name: Install nix-fast-build
       run: nix --accept-flake-config profile install "github:Mic92/nix-fast-build"
     - uses: cachix/cachix-action@v17
