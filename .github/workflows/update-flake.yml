@@ -66,6 +66,8 @@ jobs:
           # them only produces eval errors, so skip them outright.
           # wallfetch is a local script (`src = ./fetch.sh`), so there is no
           # upstream URL to poll.
-          blacklist: "zoho-mail,windsurf,zen-browser-unwrapped,catppuccin-cursors-latteDark,catppuccin-cursors-mochaLight,inkscape,papers,wallfetch"
+          # limusic: upstream tags `native-unstable-*` have no AppImage
+          # asset; nix-update picks them anyway and produces a 404 URL.
+          blacklist: "zoho-mail,windsurf,zen-browser-unwrapped,catppuccin-cursors-latteDark,catppuccin-cursors-mochaLight,inkscape,papers,wallfetch,limusic"
           token: ${{ secrets.UPDATE_FLAKE_PAT }}
           pr-labels: automated
