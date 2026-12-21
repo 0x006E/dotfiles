@@ -4,7 +4,7 @@
   lib,
 }:
 let
-  version = "1.5.0";
+  version = "native-unstable-2026-12-20";
   src = fetchurl {
     url = "https://github.com/SimoHypers/limusic/releases/download/v${version}/limusic_${version}_amd64.AppImage";
     hash = "sha256-RutvHVnzA6bzR9mCs/8pHlctHFvbxXEYXGjp0tIlXtQ=";
