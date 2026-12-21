@@ -5,6 +5,7 @@
   gradle_9,
   jdk21,
   jdk17,
+  jdk25,
   cmake,
   pkg-config,
   mpv,
@@ -114,9 +115,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   gradleFlags = [
     "-Dorg.gradle.java.home=${jdk21}/lib/openjdk"
-    # Vendor module pins a Java 17 toolchain: satisfy it from nixpkgs so
-    # foojay never tries a network download in the sandbox.
-    "-Porg.gradle.java.installations.paths=${jdk17}"
+    # Vendor module pins Java 17 and upstream 0.1.44 pins Java 25: satisfy
+    # both from nixpkgs so foojay never tries a network download in the
+    # sandbox.
+    "-Porg.gradle.java.installations.paths=${jdk17},${jdk25}/lib/openjdk"
     "-Porg.gradle.java.installations.auto-download=false"
   ];
 

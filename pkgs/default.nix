@@ -12,6 +12,7 @@ in
   nuvio = pkgs.callPackage ./nuvio {
     jdk21 = pkgs.jetbrains.jdk-21;
     jdk17 = pkgs.temurin-bin-17;
+    jdk25 = pkgs.jdk25;
   };
 }
 // customVimPlugins
