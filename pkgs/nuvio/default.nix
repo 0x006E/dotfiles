@@ -55,16 +55,16 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "nuvio";
-  version = "0.1.44-beta-unstable-2026-12-20";
+  version = "0.1.44-beta-unstable-2026-12-22";
 
   src = fetchFromGitHub {
     owner = "NuvioMedia";
     repo = "NuvioDesktop";
-    rev = "1e3982b6aa5bca5b198fbd56c2077d58a1dcedae";
+    rev = "f7ebbe72d2a7cd890c6b7d39015c2fdb60534e21";
     # NOTE: no fetchSubmodules — MPVKit has a branch-pinned URL and
     # libass-android is a stale gitlink with no URL at all (fetch fails);
     # neither is referenced by any desktop build file.
-    hash = "sha256-p52usw3BpbsIa2RRkajlI889XosIJI2stJMd04pCrFk=";
+    hash = "sha256-N9+8cAPBJ9mG03j6xiWXrdSKopSimKQIzZ8xuOM4gx0=";
   };
 
   patches = [
@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
     echo "sdk.dir=$PWD/.android-sdk" >> local.properties
     # Upstream's public backend identifiers: the anon key is public by design
     # and ships in every official release (values below recovered byte-exact
-    # from the official 1e3982b6aa5bca5b198fbd56c2077d58a1dcedae AppImage; same set as the nixpkgs
+    # from the official f7ebbe72d2a7cd890c6b7d39015c2fdb60534e21 AppImage; same set as the nixpkgs
     # submission, pending upstream blessing in NuvioMedia/NuvioDesktop#623).
     # Without these the client points at https://localhost and sign-in fails.
     # Trakt secret + Sentry DSNs are deliberately never baked in.
