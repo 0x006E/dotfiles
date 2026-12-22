@@ -13,13 +13,13 @@
 }:
 stdenv.mkDerivation rec {
   pname = "boomaga";
-  version = "3.9.3";
+  version = "3.9.9";
 
   src = fetchFromGitHub {
     owner = "Boomaga";
     repo = "boomaga";
     rev = "v${version}";
-    hash = "sha256-UzFsVU4kQY3eurMEUJW9OJKRbwDenjS+NBBbslnlqKc=";
+    hash = "sha256-cZKdXgUj8a0hggiQEtUdQL68TPsJZSi2Jfw46zbCu2w=";
   };
 
   nativeBuildInputs = [
