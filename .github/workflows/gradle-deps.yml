@@ -135,7 +135,10 @@ jobs:
             if gh api --help | grep -q -- '--allow-escape-sequences'; then
               EXTRA_FLAGS+=("--allow-escape-sequences")
             fi
-            gh api "${EXTRA_FLAGS[@]}" "repos/$REPO/actions/jobs/$JOB_ID/logs" > fail.log
+            # A runner that dies (e.g. "hosted runner lost communication")
+            # leaves no job logs at all; 404 must not turn an infra failure
+            # into a second workflow failure.
+            gh api "${EXTRA_FLAGS[@]}" "repos/$REPO/actions/jobs/$JOB_ID/logs" > fail.log || true
           fi
           # Real signatures seen in the wild (PR #146): Gradle's
           # "Could not resolve all artifacts for configuration" +
