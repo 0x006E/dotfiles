@@ -32,5 +32,16 @@
     gtksourceview4 = prev.gtksourceview4.overrideAttrs (_old: {
       doCheck = false;
     });
+
+    # sumneko.lua 4.0.1 replaced the unconditional `chmod 777` with a
+    # permission-preserving check, so nix-vscode-extensions' remove-chmod
+    # patch no longer applies ("Hunk #1 FAILED at 193"). Drop it.
+    vscode-marketplace = prev.vscode-marketplace // {
+      sumneko = prev.vscode-marketplace.sumneko // {
+        lua = prev.vscode-marketplace.sumneko.lua.overrideAttrs (_old: {
+          patches = [ ];
+        });
+      };
+    };
   })
 ]
