@@ -23,7 +23,17 @@ delib.module {
         };
         sleep.settings.Sleep = {
           MemorySleepMode = "deep";
+          # Suspend first (fast wake), then hibernate after 30 min to stop
+          # battery drain. On AC, stay in suspend for instant resume.
+          HibernateDelaySec = "30min";
+          HibernateOnACPower = false;
         };
+      };
+
+      services.logind.settings.Login = {
+        # Lid-close must use the same combined mode, otherwise it plain-
+        # suspends forever and drains the battery.
+        HandleLidSwitch = "suspend-then-hibernate";
       };
 
       security = {

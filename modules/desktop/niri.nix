@@ -150,7 +150,7 @@ delib.module {
                       "Mod+L".action =
                         sh ''notify-send "Locking Screen" "Your screen is being locked." --icon=system-lock-screen && noctalia msg session lock '';
                       "Mod+Shift+L".action =
-                        sh ''notify-send "Suspending Device" "System will suspend now." --icon=system-suspend && systemctl suspend'';
+                        sh ''notify-send "Suspending Device" "System will suspend now." --icon=system-suspend && systemctl suspend-then-hibernate'';
                       "Mod+Q".action = close-window;
                       "Mod+V".action = sh "noctalia msg panel-toggle clipboard";
                       "Mod+Semicolon".action = spawn "emote";
@@ -383,7 +383,7 @@ delib.module {
                   }
                   {
                     timeout = 600;
-                    on-timeout = "systemctl suspend";
+                    on-timeout = "systemctl suspend-then-hibernate";
                   }
                 ];
               };
