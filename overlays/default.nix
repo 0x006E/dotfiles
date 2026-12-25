@@ -33,6 +33,14 @@
       doCheck = false;
     });
 
+    # nixd 2.9.4 calls llvm::cl::ParseCommandLineOptions with a const char*
+    # as the 5th argument (EnvVar); LLVM 22+ changed that parameter to
+    # vfs::FileSystem*, breaking compilation. Build nixd against LLVM 21.
+    # Drop this override once nixd supports LLVM 22+.
+    nixd = prev.nixd.override {
+      llvmPackages = prev.llvmPackages_21;
+    };
+
     # sumneko.lua 4.0.1 replaced the unconditional `chmod 777` with a
     # permission-preserving check, so nix-vscode-extensions' remove-chmod
     # patch no longer applies ("Hunk #1 FAILED at 193"). Drop it.
