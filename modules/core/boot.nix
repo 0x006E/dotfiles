@@ -17,7 +17,8 @@ delib.module {
         loader = {
           # Limine (core.secureboot) replaces systemd-boot.
           efi.canTouchEfiVariables = true;
-          timeout = 0;
+          # Short menu so the Limine theme and Windows entry are reachable.
+          timeout = 3;
         };
         blacklistedKernelModules = [
           "iTCO_wdt"
