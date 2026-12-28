@@ -254,6 +254,7 @@ delib.module {
           # Core system state
           "/var/lib/nixos" # UID/GID allocation — critical for stable ownership
           "/var/lib/systemd" # random-seed, timesyncd, coredumps, pcrlock
+          "/var/lib/sbctl" # Secure Boot keys used by Limine's signed EFI
           "/var/log"
 
           # Identity & secrets
