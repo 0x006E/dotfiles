@@ -4,36 +4,31 @@ delib.module {
 
   nixos.always = { ... }: { pkgs, lib, ... }: {
     boot = {
-      # Disable systemd-boot as it's replaced by Lanzaboote
+      # systemd-boot is replaced by Limine.
       loader.systemd-boot.enable = lib.mkForce false;
 
-      # Limine is enabled in a separate generation after sbctl keys are
-      # preseeded into /persist/var/lib/sbctl. Enabling both Lanzaboote and
-      # Limine with Secure Boot conflicts on systemd.services.fwupd-efi.
+      # Limine signs its EFI with the same enrolled Secure Boot keys via
+      # sbctl (/var/lib/sbctl, persisted on /persist). enrollConfig binds
+      # limine.conf's hash into the signed binary; measured boot (PCR 8/9)
+      # is automatic under Secure Boot with an enrolled config hash.
+      loader.limine = {
+        enable = true;
+        efiSupport = true;
+        maxGenerations = 3;
+        enableEditor = false;
+        enrollConfig = true;
+        secureBoot.enable = true;
+      };
 
       # systemd in initrd is the only initrd implementation since the
       # scripted one was removed, and it is enabled by default.
 
-      # Lanzaboote Configuration
+      # Lanzaboote disabled: both loaders defining systemd.services.fwupd-efi
+      # conflicts under Secure Boot. Keep pkiBundle for the persisted key
+      # directory entry in modules/core/impermanence.nix.
       lanzaboote = {
-        enable = true;
+        enable = false;
         pkiBundle = "/etc/secureboot";
-        measuredBoot = {
-          enable = true;
-          # systemd 262's pcrlock components do not recognize every PCR 4
-          # event from the booted UKI; strict=yes makes activation fail
-          # ("PCR 4 ... unrecognized measurements"). Keep 0 and 7 enforced
-          # and allow PCR 4 to be dropped from the policy.
-          strict = false;
-          pcrs = [
-            0
-            4
-            7
-          ];
-        };
-        settings = {
-          reboot-for-bitlocker = true; # Enable BitLocker compatibility
-        };
       };
     };
 
