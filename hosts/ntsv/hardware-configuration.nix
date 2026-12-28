@@ -27,6 +27,9 @@
       # LUKS Configuration
       luks.devices."crypted" = {
         device = "/dev/disk/by-uuid/a868c4bd-b34b-4593-9307-a0cb13cd41a8";
+        # Extend PCR 15 with the volume key on unlock, so the TPM token can
+        # only be unsealed once per boot (filesystem-confusion defence).
+        crypttabExtraOpts = [ "tpm2-measure-pcr=yes" ];
       };
     };
 
