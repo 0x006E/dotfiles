@@ -36,5 +36,17 @@ delib.module {
     environment.systemPackages = [
       pkgs.sbctl # Secure Boot key management and signing utility
     ];
+
+    # nixpkgs builds sbctl with DatabasePath=/etc/secureboot, so the old
+    # Lanzaboote key bundle still there makes sbctl abort with "old
+    # configuration detected" unless an explicit config file exists.
+    # Point it at the migrated /var/lib/sbctl keys used by Limine.
+    environment.etc."sbctl/sbctl.conf".source = pkgs.writeText "sbctl.conf" ''
+      landlock: true
+      keydir: /var/lib/sbctl/keys
+      guid: /var/lib/sbctl/GUID
+      files_db: /var/lib/sbctl/files.json
+      bundles_db: /var/lib/sbctl/bundles.json
+    '';
   };
 }
