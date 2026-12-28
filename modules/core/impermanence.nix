@@ -36,6 +36,9 @@ let
     ".local/share/icons"
     ".local/share/bottles"
     ".local/share/waydroid"
+    # Rootless docker: images/containers (data-root) and CLI credentials.
+    ".local/share/docker"
+    ".docker"
     ".local/share/DBeaverData"
     ".var"
     ".config/dconf"
@@ -287,7 +290,6 @@ delib.module {
           "/var/lib/wallpapers"
 
           # Services
-          "/var/lib/docker"
           "/var/lib/libvirt"
           "/var/lib/qemu"
           "/var/lib/incus"

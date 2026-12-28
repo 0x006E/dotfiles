@@ -47,10 +47,9 @@ delib.module {
           narinfo-cache-negative-ttl = 300;
           max-jobs = 4;
           cores = 4;
-          trusted-users = [
-            "root"
-            "@wheel"
-          ];
+          # Root-only: a trusted user can set daemon hooks/build-users-group,
+          # which is equivalent to passwordless sudo. Do not add @wheel.
+          trusted-users = [ "root" ];
           substituters = [
             "https://look.cachix.org"
             "https://install.determinate.systems"

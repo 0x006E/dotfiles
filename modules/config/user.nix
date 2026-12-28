@@ -26,10 +26,12 @@ delib.module {
         users.${username} = {
           isNormalUser = true;
           hashedPasswordFile = config.sops.secrets."passwords/nithin".path;
-          extraGroups = [
-            "wheel"
-            "networkmanager"
-          ];
+          # No `networkmanager` group: it grants a blanket passwordless
+          # polkit yes over NetworkManager (including reading stored Wi-Fi
+          # secrets). Daily active-session actions stay allowed by NM's own
+          # policy defaults; changing system connections asks for the admin
+          # password through polkit.
+          extraGroups = [ "wheel" ];
         };
 
         # Second account. Its desktop lives in a rootless distrobox
@@ -39,9 +41,7 @@ delib.module {
         # live with the module that owns what this account may do, because
         # listing a group in both places concatenates the two lists.
         #
-        # No `networkmanager` group: that group gets a blanket polkit yes over
-        # every NetworkManager action, including reading the owner's stored
-        # Wi-Fi passwords.
+        # Same reasoning as nithin above: no `networkmanager` group.
         users.guest = {
           isNormalUser = true;
           hashedPasswordFile = config.sops.secrets."passwords/guest".path;
