@@ -7,18 +7,9 @@ delib.module {
       # Disable systemd-boot as it's replaced by Lanzaboote
       loader.systemd-boot.enable = lib.mkForce false;
 
-      # Limine staged alongside Lanzaboote: signs its EFI with the same
-      # Secure Boot keys (migrated from /etc/secureboot to /var/lib/sbctl via
-      # `sbctl setup --migrate`). enrollConfig binds limine.conf's hash into
-      # the signed binary; measured boot (PCR 8/9) is automatic under SB.
-      loader.limine = {
-        enable = true;
-        efiSupport = true;
-        maxGenerations = 3;
-        enableEditor = false;
-        enrollConfig = true;
-        secureBoot.enable = true;
-      };
+      # Limine is enabled in a separate generation after sbctl keys are
+      # preseeded into /persist/var/lib/sbctl. Enabling both Lanzaboote and
+      # Limine with Secure Boot conflicts on systemd.services.fwupd-efi.
 
       # systemd in initrd is the only initrd implementation since the
       # scripted one was removed, and it is enabled by default.
