@@ -50,9 +50,10 @@ delib.module {
               helpColorBright = colors.base05;
             };
             graphicalTerminal = {
-              background = lib.mkForce "80${colors.base00}";
-              margin = 64;
-              marginGradient = 4;
+              # 0x20 = ~12% opaque so the wallpaper shows through clearly.
+              background = lib.mkForce "20${colors.base00}";
+              margin = 96;
+              marginGradient = 0;
             };
           };
         };
