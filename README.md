@@ -8,7 +8,7 @@ A highly modular, declarative NixOS configuration built on top of the [Denix](ht
 - **Window Manager**: [Niri](https://github.com/YaLTeR/niri) - A scrollable-tiling Wayland compositor.
 - **Desktop Shell**: [Noctalia Shell](https://github.com/noctalia/shell) - A custom desktop environment built on Quickshell.
 - **Theming**: System-wide dynamic theming powered by [Stylix](https://github.com/danth/stylix).
-- **Secure Boot**: Integrated [Lanzaboote](https://github.com/nix-community/lanzaboote) with TPM/BitLocker support.
+- **Secure Boot**: [Limine](https://github.com/Limine-Bootloader/Limine) with signed EFI, enrolled config hash, and measured boot (PCR 8/9).
 - **Editor**: Fully modularized Neovim setup using [NixVim](https://github.com/nix-community/nixvim).
 - **Browser**: Zen Browser natively integrated via Home Manager.
 - **Boot Management**: Plymouth splash screen with silent boot parameters.

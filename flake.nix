@@ -49,13 +49,6 @@
     };
 
     # System Management
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        rust-overlay.follows = "rust-overlay";
-      };
-    };
     erosanix = {
       url = "github:emmanuelrosa/erosanix"; # Utilities
       inputs.nixpkgs.follows = "nixpkgs";

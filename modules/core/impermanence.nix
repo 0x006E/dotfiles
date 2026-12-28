@@ -269,10 +269,6 @@ delib.module {
             group = "users";
             mode = "0700";
           }
-          {
-            directory = config.boot.lanzaboote.pkiBundle; # secure-boot keys (/etc/secureboot)
-            mode = "0700";
-          }
 
           # Network
           "/var/lib/NetworkManager"

@@ -23,13 +23,6 @@ delib.module {
       # systemd in initrd is the only initrd implementation since the
       # scripted one was removed, and it is enabled by default.
 
-      # Lanzaboote disabled: both loaders defining systemd.services.fwupd-efi
-      # conflicts under Secure Boot. Keep pkiBundle for the persisted key
-      # directory entry in modules/core/impermanence.nix.
-      lanzaboote = {
-        enable = false;
-        pkiBundle = "/etc/secureboot";
-      };
     };
 
     # Required Tools

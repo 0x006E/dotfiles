@@ -108,29 +108,9 @@ delib.module {
               return $rc
             }
 
-            # Guardrail: refuse OS rebuilds when the ESP is nearly full.
-            # A full /boot silently swallows new boot entries (seen: three
-            # generations staged with no UKIs installed, machine stuck
-            # booting the old generation). Needs ~150MB free for UKI+staging.
-            _esp-ok() {
-              local min_kb=153600 avail
-              avail=$(df --output=avail -k /boot 2>/dev/null | tail -n 1)
-              if [ -z "$avail" ]; then
-                echo "warning: cannot read /boot usage, skipping ESP check" >&2
-              elif [ "$avail" -lt "$min_kb" ]; then
-                echo "Refusing: only $((avail / 1024))MB free on /boot (need 150MB)." >&2
-                echo "Free space first (old UKIs/staging under /boot/EFI), then retry." >&2
-                return 1
-              fi
-            }
-            nh-guarded() {
-              _esp-ok || return 1
-              command nh "$@"
-            }
-            # Shared gate for rs/rb: ESP fullness check (fast) plus the
-            # opt-in cache verdict above. Returns non-zero to abort.
+            # Shared gate for rs/rb: opt-in cache verdict above.
+            # Returns non-zero to abort.
             _switch-guard() {
-              _esp-ok || return 1
               if [ "$NIXOS_CACHE_CHECK" = "1" ]; then
                 local verdict rc
                 verdict=$(nixos-cache-verdict); rc=$?
