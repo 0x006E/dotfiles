@@ -20,6 +20,11 @@ delib.module {
         pkiBundle = "/etc/secureboot";
         measuredBoot = {
           enable = true;
+          # systemd 262's pcrlock components do not recognize every PCR 4
+          # event from the booted UKI; strict=yes makes activation fail
+          # ("PCR 4 ... unrecognized measurements"). Keep 0 and 7 enforced
+          # and allow PCR 4 to be dropped from the policy.
+          strict = false;
           pcrs = [
             0
             4
